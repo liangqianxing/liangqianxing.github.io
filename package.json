@@ -16,7 +16,7 @@
     "animejs": "^3.2.1",
     "better-sqlite3": "^12.11.1",
     "katex": "^0.17.0",
-    "nuxt": "^4.0.0",
+    "nuxt": "^4.6.2",
     "rehype-katex": "^7.0.1",
     "remark-cjk-friendly": "^2.3.4",
     "remark-math": "^6.0.0",
