@@ -20,7 +20,7 @@
     "rehype-katex": "^7.0.1",
     "remark-cjk-friendly": "^2.3.4",
     "remark-math": "^6.0.0",
-    "three": "^0.182.0"
+    "three": "^0.186.1"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
