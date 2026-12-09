@@ -67,6 +67,7 @@ publications: [
 | --- | --- | --- |
 | SheetCraft | `public/media/publications/sheetcraft-overview.png` | [Figure 2 · arXiv:2611.40353v1](https://arxiv.org/html/2611.40353v1/fig2.png) |
 | AutoFigure-Edit | `public/media/publications/autofigure-edit-overview.png` | [Figure 1 · arXiv:2603.06674v1](https://arxiv.org/html/2603.06674v1/method_v1.png) |
+| LLM-MRD | `public/media/publications/llm-mrd-overview.jpg` | [Figure 2 · arXiv:2603.19293v1](https://arxiv.org/html/2603.19293v1/realfakenews.jpg) |
 | DeepReviewer 2.0 | `public/media/publications/deepreviewer-v2-overview.png` | [Figure 2 · arXiv:2604.09590v1](https://arxiv.org/html/2604.09590v1/final.png) |
 
 新增框架图时，将原图保存到 `public/media/publications/`，并在 `scripts/optimize-images.py` 的

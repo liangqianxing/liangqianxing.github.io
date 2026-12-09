@@ -43,6 +43,7 @@ RASTER_SOURCES: dict[str, tuple[int, ...]] = {
     "/media/publications/autofigure-edit-overview.png": (320, 640, 960),
     "/media/publications/deepreviewer-v2-overview.png": (320, 640, 960),
     "/media/publications/sheetcraft-overview.png": (320, 640, 960),
+    "/media/publications/llm-mrd-overview.jpg": (320, 640, 960),
     "/images/posts/llm-mrd-distillation-auditable-review-agents/llm-mrd-calibration-distillation-20261016.webp": (320, 640, 960),
     "/images/posts/llm-mrd-distillation-auditable-review-agents/mrd-review-distill-cover-20261016.webp": (320, 640, 960, 1440),
     "/images/posts/xgrammar-concurrent-cache-generation-fix/xgrammar-cache-fix-cover-20261022.webp": (320, 640, 960, 1440),

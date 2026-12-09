@@ -209,6 +209,27 @@
       }
     ]
   },
+  "/media/publications/llm-mrd-overview.jpg": {
+    "width": 4414,
+    "height": 2344,
+    "variants": [
+      {
+        "src": "/media/llm-mrd-overview-320w-f85237335a3d.webp",
+        "width": 320,
+        "mimeType": "image/webp"
+      },
+      {
+        "src": "/media/llm-mrd-overview-640w-1e1d36659e58.webp",
+        "width": 640,
+        "mimeType": "image/webp"
+      },
+      {
+        "src": "/media/llm-mrd-overview-960w-1ce4165a2d4b.webp",
+        "width": 960,
+        "mimeType": "image/webp"
+      }
+    ]
+  },
   "/images/posts/llm-mrd-distillation-auditable-review-agents/llm-mrd-calibration-distillation-20261016.webp": {
     "width": 1800,
     "height": 894,

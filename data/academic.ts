@@ -163,9 +163,9 @@ export const academicProfile = {
       venue: 'DASFAA (Oral Presentation) · arXiv:2603.19293',
       year: '2026',
       badge: 'DASFAA 2026 Oral',
-      image: '/images/posts/llm-mrd-distillation-auditable-review-agents/llm-mrd-calibration-distillation-20261016.webp',
-      imageAlt: 'LLM-MRD 多视角推理校准蒸馏与跨注意力融合架构图。',
-      imageSource: { label: 'Architecture · Blog Deep Dive', url: '/posts/llm-mrd-distillation-auditable-review-agents' },
+      image: '/media/publications/llm-mrd-overview.jpg',
+      imageAlt: 'LLM-MRD 论文总体架构图：学生多视角推理（BERT / CLIP / MAE）、教师多视角推理链、迭代校准蒸馏、多视角融合与深监督输出层。',
+      imageSource: { label: 'Figure 2 · arXiv', url: 'https://arxiv.org/html/2603.19293v1/realfakenews.jpg' },
       summary: '利用 Qwen2.5-VL 离线生成文本操纵、图像伪影与图文一致性三视角推理链并编码为稠密语义监督；结合全局上下文 MLP 残差校准、温度缩放 KL 蒸馏与分支深监督，将 7B VLM 推理能力压缩至 358M 三路编码学生网络（BERT + MAE + CLIP），脱离教师独立推理延迟仅 17.2 ms，在 Weibo / Weibo-21 / GossipCop 取得 95.3% / 95.9% / 90.2% 准确率。',
       links: [
         { label: 'Paper', url: 'https://arxiv.org/abs/2603.19293' },
