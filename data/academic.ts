@@ -73,11 +73,6 @@ export const academicProfile = {
       url: 'https://arxiv.org/abs/2611.40353',
     },
     {
-      date: '2026.10',
-      text: '开源贡献：定位并修复 mlc-ai/xgrammar 无限容量语法编译缓存并发 Clear 竞态缺陷（PR #1011），引入代际计数器与读写锁同步并通过全部 87 项 C++ GoogleTest。',
-      url: 'https://github.com/mlc-ai/xgrammar/pull/1011',
-    },
-    {
       date: '2026.09',
       text: '预印本发布：可追溯、可审计的科学同行评审智能体系统 DeepReviewer 2.0 公开（arXiv:2604.09590），在 134 篇 ICLR 盲评基准上取得 Elo 2057（胜率 71.6%）。',
       url: 'https://arxiv.org/abs/2604.09590',
