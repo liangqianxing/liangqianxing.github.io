@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join, basename } from 'node:path'
 import { learningCourses } from './data/learning/courses'
 import { learningMaterialArticles } from './data/learning/materials'
+import { BLOG_ENABLED } from './data/site-config'
 
 function parsePostFrontmatter(source: string): Record<string, unknown> {
   const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---/)
@@ -92,9 +93,23 @@ function getTagRoutes() {
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
-  modules: ['@nuxt/content'],
+  modules: BLOG_ENABLED ? ['@nuxt/content'] : [],
+  ignore: BLOG_ENABLED
+    ? []
+    : [
+        'layouts/default.vue',
+        'pages/blog.vue',
+        'pages/about.vue',
+        'pages/friends.vue',
+        'pages/posts/**',
+        'pages/tags/**',
+        'pages/learning/**',
+        'server/api/posts.get.ts',
+        'server/api/learning/**',
+        'server/routes/rss.xml.ts',
+      ],
   css: [
-    'katex/dist/katex.min.css',
+    ...(BLOG_ENABLED ? ['katex/dist/katex.min.css'] : []),
     '@fontsource-variable/inter/index.css',
     '@fontsource-variable/jetbrains-mono/index.css',
     '~/assets/css/main.css',
@@ -102,56 +117,62 @@ export default defineNuxtConfig({
     '~/assets/css/profile.css',
   ],
   vite: { plugins: [tailwindcss()] },
-  content: {
-    build: {
-      markdown: {
-        highlight: {
-          theme: {
-            default: 'github-dark-dimmed',
-            light: 'github-light',
-            cyber: 'houston',
+  ...(BLOG_ENABLED
+    ? {
+        content: {
+          build: {
+            markdown: {
+              highlight: {
+                theme: {
+                  default: 'github-dark-dimmed',
+                  light: 'github-light',
+                  cyber: 'houston',
+                },
+                langs: ['typescript', 'javascript', 'python', 'go', 'rust', 'bash', 'json', 'yaml', 'markdown', 'sql', 'cpp', 'java', 'vue', 'css', 'html'],
+              },
+              remarkPlugins: {
+                'remark-math': {
+                  src: 'remark-math',
+                  options: { singleDollarTextMath: true },
+                },
+                // Let **bold** close after CJK punctuation, e.g. **“概念”**之后.
+                'remark-cjk-friendly': {
+                  src: 'remark-cjk-friendly',
+                },
+              },
+              rehypePlugins: {
+                'rehype-katex': {
+                  src: 'rehype-katex',
+                  options: { strict: false },
+                },
+              },
+              toc: { depth: 3 },
+            },
           },
-          langs: ['typescript', 'javascript', 'python', 'go', 'rust', 'bash', 'json', 'yaml', 'markdown', 'sql', 'cpp', 'java', 'vue', 'css', 'html'],
         },
-        remarkPlugins: {
-          'remark-math': {
-            src: 'remark-math',
-            options: { singleDollarTextMath: true },
-          },
-          // Let **bold** close after CJK punctuation, e.g. **“概念”**之后.
-          'remark-cjk-friendly': {
-            src: 'remark-cjk-friendly',
-          },
-        },
-        rehypePlugins: {
-          'rehype-katex': {
-            src: 'rehype-katex',
-            options: { strict: false },
-          },
-        },
-        toc: { depth: 3 }
       }
-    }
-  },
+    : {}),
   nitro: {
     preset: 'github-pages',
     prerender: {
       crawlLinks: true,
       // 直接从文件系统注入所有 post 和 tag 路由，
       // 绕过 Content v3 SQLite WASM 在 SSR 阶段未初始化的问题
-      routes: [
-        '/', '/academic', '/blog', '/learning', '/api/posts', '/posts', '/tags', '/about', '/friends', '/rss.xml', '/sitemap.xml',
-        ...learningCourses.flatMap((course) => [
-          `/learning/${encodeURIComponent(course.slug)}`,
-          `/api/learning/${encodeURIComponent(course.slug)}/materials`,
-        ]),
-        ...learningMaterialArticles.flatMap((material) => [
-          `/learning/${encodeURIComponent(material.courseSlug)}/materials/${encodeURIComponent(material.slug)}`,
-          `/api/learning/${encodeURIComponent(material.courseSlug)}/material/${encodeURIComponent(material.slug)}`,
-        ]),
-        ...getPostSlugs(),
-        ...getTagRoutes(),
-      ],
+      routes: BLOG_ENABLED
+        ? [
+            '/', '/academic', '/blog', '/learning', '/api/posts', '/posts', '/tags', '/about', '/friends', '/rss.xml', '/sitemap.xml',
+            ...learningCourses.flatMap((course) => [
+              `/learning/${encodeURIComponent(course.slug)}`,
+              `/api/learning/${encodeURIComponent(course.slug)}/materials`,
+            ]),
+            ...learningMaterialArticles.flatMap((material) => [
+              `/learning/${encodeURIComponent(material.courseSlug)}/materials/${encodeURIComponent(material.slug)}`,
+              `/api/learning/${encodeURIComponent(material.courseSlug)}/material/${encodeURIComponent(material.slug)}`,
+            ]),
+            ...getPostSlugs(),
+            ...getTagRoutes(),
+          ]
+        : ['/', '/academic', '/sitemap.xml'],
     },
   },
   app: {
@@ -167,7 +188,7 @@ export default defineNuxtConfig({
         { rel: 'shortcut icon', type: 'image/x-icon', href: '/favicon.ico?v=5' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=5' },
         { rel: 'manifest', href: '/site.webmanifest?v=5' },
-        { rel: 'alternate', type: 'application/rss+xml', title: 'gu.log', href: '/rss.xml' },
+        ...(BLOG_ENABLED ? [{ rel: 'alternate', type: 'application/rss+xml', title: 'gu.log', href: '/rss.xml' }] : []),
       ],
       // 防主题闪烁：在 DOM 渲染前读取 localStorage 并立即应用主题 class
       script: [

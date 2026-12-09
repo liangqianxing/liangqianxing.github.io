@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
 import { academicProfile } from '~/data/academic'
+import { BLOG_ENABLED } from '~/data/site-config'
 
 const route = useRoute()
 const year = new Date().getFullYear()
@@ -37,7 +38,7 @@ const currentPath = computed(() => route.path.replace(/\/$/, '') || '/')
 const navigation = [
   { label: '主页', path: '/' },
   { label: '学术', path: '/academic' },
-  { label: '博客', path: '/blog' },
+  ...(BLOG_ENABLED ? [{ label: '博客', path: '/blog' }] : []),
 ]
 
 onMounted(() => {

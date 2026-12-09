@@ -13,13 +13,16 @@
       </p>
       <div class="error-actions">
         <NuxtLink to="/" class="primary-action">← 回到首页</NuxtLink>
-        <NuxtLink to="/tags" class="secondary-action">逛逛标签</NuxtLink>
+        <NuxtLink v-if="BLOG_ENABLED" to="/tags" class="secondary-action">逛逛标签</NuxtLink>
+        <NuxtLink v-else to="/academic" class="secondary-action">学术主页</NuxtLink>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { BLOG_ENABLED } from '~/data/site-config'
+
 defineProps<{
   error: {
     statusCode: number

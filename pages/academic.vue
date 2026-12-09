@@ -1,23 +1,39 @@
 <script setup lang="ts">
 import { academicProfile as profile } from '~/data/academic'
+import { BLOG_ENABLED, isBlogRoute } from '~/data/site-config'
 import { imageWithBase } from '~/utils/image-assets'
 
 definePageMeta({ layout: 'profile' })
 
 const appConfig = useAppConfig()
 const imageBaseURL = useRuntimeConfig().app.baseURL
-const publications = profile.publications.map(paper => ({
-  ...paper,
-  paperUrl: paper.links.find(link => link.label === 'Paper')?.url,
-}))
+const publications = profile.publications.map((paper) => {
+  const visibleLinks = BLOG_ENABLED
+    ? paper.links
+    : paper.links.filter(link => !isBlogRoute(link.url))
+  const visibleImageSource = paper.imageSource && (BLOG_ENABLED || !isBlogRoute(paper.imageSource.url))
+    ? paper.imageSource
+    : undefined
+  return {
+    ...paper,
+    links: visibleLinks,
+    imageSource: visibleImageSource,
+    paperUrl: visibleLinks.find(link => link.label === 'Paper')?.url,
+  }
+})
 const quickLinks = computed(() => [
   ...(profile.email ? [{ label: 'Email', url: `mailto:${profile.email}` }] : []),
   { label: 'GitHub', url: profile.github },
   ...(profile.scholar ? [{ label: 'Google Scholar', url: profile.scholar }] : []),
   ...(profile.cv ? [{ label: 'CV / 简历', url: profile.cv }] : []),
-  { label: 'Blog', url: '/blog' },
+  ...(BLOG_ENABLED ? [{ label: 'Blog', url: '/blog' }] : []),
 ])
-const featuredProjects = profile.projects.slice(0, 2)
+const featuredProjects = profile.projects.slice(0, 2).map(project => ({
+  ...project,
+  links: BLOG_ENABLED
+    ? project.links
+    : project.links.filter(link => !isBlogRoute(link.url)),
+}))
 const heroStats = computed(() => [
   { value: String(profile.publications.length).padStart(2, '0'), label: 'Publications' },
   { value: String(featuredProjects.length).padStart(2, '0'), label: 'Open Systems' },

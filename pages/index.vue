@@ -3,7 +3,7 @@
     <noscript>
       <nav class="lanm-fallback" aria-label="主页入口">
         <h1>{{ academicProfile.name }} · {{ academicProfile.nameCN }}</h1>
-        <a href="/blog">个人博客</a><a href="/academic">学术科研</a><a href="/academic#projects">开源项目</a><a href="/learning">课程公开课</a>
+        <a v-if="BLOG_ENABLED" href="/blog">个人博客</a><a href="/academic">学术科研</a><a href="/academic#projects">开源项目</a><a v-if="BLOG_ENABLED" href="/learning">课程公开课</a>
       </nav>
     </noscript>
     <!-- 第一屏：流体仿真背景 + 个人标题 + SVG 波形遮罩过渡 -->
@@ -147,6 +147,7 @@
 <script setup lang="ts">
 import anime from 'animejs'
 import { academicProfile } from '~/data/academic'
+import { BLOG_ENABLED } from '~/data/site-config'
 import { GridAnimation } from '~/utils/lanm-grid'
 import { initFluidBackground } from '~/utils/lanm-fluid'
 
@@ -183,7 +184,7 @@ const introLoaded = ref(false)
 const mainLoaded = ref(false)
 const isSwitching = ref(false)
 
-const activeCategoryId = ref<string>('blog')
+const activeCategoryId = ref<string>(BLOG_ENABLED ? 'blog' : 'academic')
 const categoryActive = ref(false)
 const categoryHiding = ref(false)
 const categoryInnerIn = ref(false)
@@ -204,7 +205,7 @@ interface CategoryGroup {
   projects: CategoryProject[]
 }
 
-const categoryData: CategoryGroup[] = [
+const allCategoryData: CategoryGroup[] = [
   {
     id: 'blog',
     icon: 'personal',
@@ -255,6 +256,10 @@ const categoryData: CategoryGroup[] = [
     ],
   },
 ]
+
+const categoryData: CategoryGroup[] = BLOG_ENABLED
+  ? allCategoryData
+  : allCategoryData.filter(cat => cat.id !== 'blog' && cat.id !== 'learning')
 
 const activeCategory = computed(() =>
   categoryData.find(c => c.id === activeCategoryId.value) ?? categoryData[0],
