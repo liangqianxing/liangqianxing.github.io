@@ -43,10 +43,10 @@ export const academicProfile = {
   scholar: 'https://scholar.google.com/citations?user=M6ht2eQAAAAJ&hl=zh-CN',
   cv: '',
   github: 'https://github.com/LiangQianXing',
-  lastUpdated: '2026 年 10 月',
+  lastUpdated: '2026 年 12 月',
   bio: [
     '我是古恩豪（Enhao Gu），现就读于新疆大学软件工程专业（成绩前 10%，曾赴中南大学计算机学院交换学习），已获推免录取至华东师范大学软件工程攻读硕士学位（2027 年入学）。我的研究与工程工作聚焦于智能体系统（LLM Agents）、大模型后训练与偏好对齐（Post-Training & RLHF/GRPO/DPO）、多模态推理蒸馏与扩散生成加速，以及底层 AI 推理与训练系统（AI Infrastructure）。',
-    '在学术研究方面，我曾在西湖大学自然语言处理实验室（张岳教授课题组）担任访问学生，负责科研自主智能体平台 DeepScientist（服务 7,000+ 用户）的核心研发，并合作完成可审计同行评审系统 DeepReviewer 2.0（ICLR 盲评基准 Elo 2057，对人类评审委员会胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 System Demonstrations，FigureBench 胜率 83.0%）。此前我在北京大学 IFlab 开展视频扩散模型（DiT）推理加速研究（EditCache），通过可重入 Latent 与 Block Hidden-State 跨步缓存复用及局部区域重算，在单卡 H100 上实现 2.46× 模型计算加速与 1.49× 严格同步端到端加速；并在多视角推理蒸馏（LLM-MRD，DASFAA 2026 Oral）与扩散模型自校正引导（In-situ Autoguidance，ICML 2025 Workshop 第一作者）上发表研究成果。',
+    '在学术研究方面，我曾在西湖大学自然语言处理实验室（张岳教授课题组）担任访问学生，负责科研自主智能体平台 DeepScientist（服务 7,000+ 用户）的核心研发，并合作完成可审计同行评审系统 DeepReviewer 2.0（ICLR 盲评基准 Elo 2057，对人类评审委员会胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 System Demonstrations，FigureBench 胜率 83.0%）。此前我在北京大学 IFlab 开展视频扩散模型（DiT）推理加速研究（EditCache），通过可重入 Latent 与 Block Hidden-State 跨步缓存复用及局部区域重算，在单卡 H100 上实现 2.46× 模型计算加速与 1.49× 严格同步端到端加速；并在电子表格代码智能体（SheetCraft，EACL 2027 Findings）、多视角推理蒸馏（LLM-MRD，DASFAA 2026 Oral）与扩散模型自校正引导（In-situ Autoguidance，ICML 2025 Workshop 第一作者）上发表研究成果。',
     '在工业界与开源系统实践方面，我目前在美团海外酒旅业务研发平台担任 Agent 算法工程实习生，负责多约束 DAG 任务规划与局部重规划、两阶段工具路由（接口调用合法率 96%+）、上下文状态剪枝（Token 开销降低约 40%），以及基于持久化沙箱轨迹的 Rubrics 评测与 SFT/DPO 偏好对齐训练。同时，我是开源终端编程智能体 MiniCode（1k+ GitHub Stars）的核心开发者，并向结构化解码引擎 mlc-ai/xgrammar（PR #1011）等开源基础设施贡献底层并发修复。',
   ],
   interests: [
@@ -67,6 +67,11 @@ export const academicProfile = {
     },
   ],
   news: [
+    {
+      date: '2026.12',
+      text: '论文录用：执行引导的电子表格代码智能体框架 SheetCraft 被 EACL 2027 Findings 录用（arXiv:2611.40353），在 595 案例真实场景基准上取得 96.6% / 95.0% 案例级编译/执行成功率。',
+      url: 'https://arxiv.org/abs/2611.40353',
+    },
     {
       date: '2026.10',
       text: '开源贡献：定位并修复 mlc-ai/xgrammar 无限容量语法编译缓存并发 Clear 竞态缺陷（PR #1011），引入代际计数器与读写锁同步并通过全部 87 项 C++ GoogleTest。',
@@ -98,6 +103,28 @@ export const academicProfile = {
     },
   ] as { date: string; text: string; url?: string }[],
   publications: [
+    {
+      title: 'SheetCraft: Fine-Tuning Code Agents for Execution-Guided Spreadsheet Reasoning and Construction',
+      authors: [
+        { name: 'Zuowei Zhang' },
+        { name: 'Xiaotian Li' },
+        { name: 'Siyuan Li' },
+        { name: 'Enhao Gu', self: true },
+        { name: 'Kexu Cheng' },
+        { name: 'Hanbo Song' },
+        { name: 'Yule Zhang' },
+      ],
+      venue: 'EACL (Findings) · arXiv:2611.40353',
+      year: '2027',
+      badge: 'EACL 2027 Findings',
+      image: '/media/publications/sheetcraft-overview.png',
+      imageAlt: 'SheetCraft 的四阶段框架：SFT 代码智能体训练、上下文与案例初始化、预算约束多轮执行修复与产物级评测流水线。',
+      imageSource: { label: 'Figure 2 · arXiv', url: 'https://arxiv.org/html/2611.40353v1/fig2.png' },
+      summary: '面向电子表格的跨表、公式、视图、仪表盘与工作流协同构建，将任务建模为执行引导的代码智能体状态迁移问题，提出融合编译反馈、沙箱执行与产物级评测的 SheetCraft 训练与评测框架；基于真实场景蒸馏的工具使用 QA 与多轮执行修复轨迹微调得到 SheetCraft-27B，在 595 案例（1,750 轮对话）真实场景留出基准上取得 96.6% / 95.0% 案例级全轮编译/执行成功率与 98.9% / 98.3% 轮次级编译/执行成功率。',
+      links: [
+        { label: 'Paper', url: 'https://arxiv.org/abs/2611.40353' },
+      ],
+    },
     {
       title: 'AutoFigure-Edit: Generating Editable Scientific Illustrations via Reference-Guided Styling',
       authors: [

@@ -225,6 +225,7 @@ const allCategoryData: CategoryGroup[] = [
     text: '学术科研',
     projects: [
       { href: '/academic', icon: 'scholar', text: '学术主页', sub: 'Publications & CV' },
+      { href: 'https://arxiv.org/abs/2611.40353', icon: 'paper', text: 'SheetCraft', sub: 'EACL 2027 Findings', external: true },
       { href: 'https://aclanthology.org/2026.acl-demo.6/', icon: 'paper', text: 'AutoFigure-Edit', sub: 'ACL 2026 Demo', external: true },
       { href: 'https://arxiv.org/abs/2603.19293', icon: 'paper', text: 'LLM-MRD', sub: 'DASFAA 2026 Oral', external: true },
       { href: 'https://arxiv.org/abs/2604.09590', icon: 'paper', text: 'DeepReviewer 2.0', sub: 'arXiv 2026', external: true },

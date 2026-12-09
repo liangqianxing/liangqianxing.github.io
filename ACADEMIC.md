@@ -65,6 +65,7 @@ publications: [
 
 | 论文 | 本地原图 | 图号与官方来源 |
 | --- | --- | --- |
+| SheetCraft | `public/media/publications/sheetcraft-overview.png` | [Figure 2 · arXiv:2611.40353v1](https://arxiv.org/html/2611.40353v1/fig2.png) |
 | AutoFigure-Edit | `public/media/publications/autofigure-edit-overview.png` | [Figure 1 · arXiv:2603.06674v1](https://arxiv.org/html/2603.06674v1/method_v1.png) |
 | DeepReviewer 2.0 | `public/media/publications/deepreviewer-v2-overview.png` | [Figure 2 · arXiv:2604.09590v1](https://arxiv.org/html/2604.09590v1/final.png) |
 

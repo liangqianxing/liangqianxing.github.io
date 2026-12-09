@@ -188,6 +188,27 @@
       }
     ]
   },
+  "/media/publications/sheetcraft-overview.png": {
+    "width": 2041,
+    "height": 1507,
+    "variants": [
+      {
+        "src": "/media/sheetcraft-overview-320w-e28f3dbda1f1.webp",
+        "width": 320,
+        "mimeType": "image/webp"
+      },
+      {
+        "src": "/media/sheetcraft-overview-640w-fc11089f4ded.webp",
+        "width": 640,
+        "mimeType": "image/webp"
+      },
+      {
+        "src": "/media/sheetcraft-overview-960w-b760ed8e798c.webp",
+        "width": 960,
+        "mimeType": "image/webp"
+      }
+    ]
+  },
   "/images/posts/llm-mrd-distillation-auditable-review-agents/llm-mrd-calibration-distillation-20261016.webp": {
     "width": 1800,
     "height": 894,
