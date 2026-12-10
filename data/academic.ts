@@ -46,7 +46,7 @@ export const academicProfile = {
   lastUpdated: '2026 年 12 月',
   bio: [
     '我是古恩豪（Enhao Gu），现就读于新疆大学软件工程专业（成绩前 10%，曾赴中南大学计算机学院交换学习），已获推免录取至华东师范大学软件工程攻读硕士学位（2027 年入学）。我的研究与工程工作聚焦于智能体系统（LLM Agents）、大模型后训练与偏好对齐（Post-Training & RLHF/GRPO/DPO）、多模态推理蒸馏与扩散生成加速，以及底层 AI 推理与训练系统（AI Infrastructure）。',
-    '在学术研究方面，我曾在西湖大学自然语言处理实验室（张岳教授课题组）担任访问学生，负责科研自主智能体平台 DeepScientist（服务 7,000+ 用户）的核心研发，并合作完成可审计同行评审系统 DeepReviewer 2.0（ICLR 盲评基准 Elo 2057，对人类评审委员会胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 System Demonstrations，FigureBench 胜率 83.0%）。此前我在北京大学 IFlab 开展视频扩散模型（DiT）推理加速研究（EditCache），通过可重入 Latent 与 Block Hidden-State 跨步缓存复用及局部区域重算，在单卡 H100 上实现 2.46× 模型计算加速与 1.49× 严格同步端到端加速；并在电子表格代码智能体（SheetCraft，EACL 2027 Findings）、多视角推理蒸馏（LLM-MRD，DASFAA 2026 Oral）与扩散模型自校正引导（In-situ Autoguidance，ICML 2025 Workshop 第一作者）上发表研究成果。',
+    '在学术研究方面，我曾在西湖大学自然语言处理实验室（张岳教授课题组）担任访问学生，负责科研自主智能体平台 DeepScientist（服务 7,000+ 用户）的核心研发，并合作完成可审计同行评审系统 DeepReviewer 2.0（ICLR 盲评基准 Elo 2057，对人类评审委员会胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 System Demonstrations，FigureBench 胜率 83.0%）。此前我在北京大学 IFlab 开展视频扩散模型（DiT）推理加速研究（EditCache），通过可重入 Latent 与 Block Hidden-State 跨步缓存复用及局部区域重算，在单卡 H100 上实现 2.46× 模型计算加速与 1.49× 严格同步端到端加速；并在电子表格代码智能体（SheetCraft，EACL 2027 Findings）与多视角推理蒸馏（LLM-MRD，DASFAA 2026 Oral）上发表研究成果。',
     '在工业界与开源系统实践方面，我目前在美团海外酒旅业务研发平台担任 Agent 算法工程实习生，负责多约束 DAG 任务规划与局部重规划、两阶段工具路由（接口调用合法率 96%+）、上下文状态剪枝（Token 开销降低约 40%），以及基于持久化沙箱轨迹的 Rubrics 评测与 SFT/DPO 偏好对齐训练。同时，我是开源终端编程智能体 MiniCode（1k+ GitHub Stars）的核心开发者，并向结构化解码引擎 mlc-ai/xgrammar（PR #1011）等开源基础设施贡献底层并发修复。',
   ],
   interests: [
@@ -90,11 +90,6 @@ export const academicProfile = {
       date: '2026.03',
       text: '论文录用：多模态多视角推理蒸馏框架 LLM-MRD 被 DASFAA 2026 录用为 Oral 报告（arXiv:2603.19293），将 7B VLM 推理能力压缩至 358M 模型（单样本延迟 17.2 ms）。',
       url: 'https://arxiv.org/abs/2603.19293',
-    },
-    {
-      date: '2025.07',
-      text: '论文录用：第一作者工作 In-situ Autoguidance 被 ICML 2025 Workshop 录用（arXiv:2510.17136），以单模型双前向构造扩散自引导，免除额外引导网络开销。',
-      url: 'https://arxiv.org/abs/2510.17136',
     },
   ] as { date: string; text: string; url?: string }[],
   publications: [
@@ -199,21 +194,6 @@ export const academicProfile = {
         { label: 'Code', url: 'https://github.com/ResearAI/DeepReviewer-v2' },
         { label: 'Blog', url: '/posts/llm-mrd-distillation-auditable-review-agents' },
         { label: 'Scholar', url: 'https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=M6ht2eQAAAAJ&citation_for_view=M6ht2eQAAAAJ:qjMakFHDy7sC' },
-      ],
-    },
-    {
-      title: 'In-situ Autoguidance: Eliciting Self-Correction in Diffusion Models',
-      authors: [
-        { name: 'Enhao Gu', self: true },
-        { name: 'Haolin Hou' },
-      ],
-      venue: 'ICML Workshop · arXiv:2510.17136',
-      year: '2025',
-      badge: 'ICML 2025 W',
-      summary: '针对扩散模型 Autoguidance 需额外部署退化引导网络带来的双倍参数与显存开销，提出基于同一扩散模型确定性前向与推理期局部随机微扰（Stochastic Dropout Perturbation）的原位自引导机制，无需任何额外训练或辅助权重即可构造指向高密度数据流形的自校正引导向量，在 EDM2-S / ImageNet-512（50K 样本）上验证有效。',
-      links: [
-        { label: 'Paper', url: 'https://arxiv.org/abs/2510.17136' },
-        { label: 'Blog', url: '/posts/in-situ-autoguidance-editable-scientific-illustration' },
       ],
     },
   ] as Publication[],
