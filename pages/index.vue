@@ -229,7 +229,7 @@ const allCategoryData: CategoryGroup[] = [
       { href: 'https://aclanthology.org/2026.acl-demo.6/', icon: 'paper', text: 'AutoFigure-Edit', sub: 'ACL 2026 Demo', external: true },
       { href: 'https://arxiv.org/abs/2603.19293', icon: 'paper', text: 'LLM-MRD', sub: 'DASFAA 2026 Oral', external: true },
       { href: 'https://arxiv.org/abs/2604.09590', icon: 'paper', text: 'DeepReviewer 2.0', sub: 'arXiv 2026', external: true },
-      { href: academicProfile.scholar, icon: 'globe', text: 'Google Scholar', sub: '学术档案', external: true },
+      ...(academicProfile.scholar ? [{ href: academicProfile.scholar, icon: 'globe', text: 'Google Scholar', sub: '学术档案', external: true }] : []),
     ],
   },
   {
