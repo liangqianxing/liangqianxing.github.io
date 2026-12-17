@@ -23,9 +23,18 @@ export interface AcademicProject {
   links: AcademicLink[]
 }
 
+export type AwardIcon = 'icpc' | 'star' | 'crest'
+export type AwardMedalTier = 'gold' | 'silver' | 'bronze' | 'first'
+
+export interface AcademicAwardBadge {
+  label: string
+  tier: AwardMedalTier
+}
+
 export interface AcademicAward {
   title: string
-  detail: string
+  icon: AwardIcon
+  badges: AcademicAwardBadge[]
   year?: string
 }
 
@@ -45,26 +54,7 @@ export const academicProfile = {
   github: 'https://github.com/LiangQianXing',
   lastUpdated: '2026 年 12 月',
   bio: [
-    '我是古恩豪（Enhao Gu），现就读于新疆大学软件工程专业（成绩前 10%，曾赴中南大学计算机学院交换学习），已获推免录取至华东师范大学软件工程攻读硕士学位（2027 年入学）。我的研究与工程工作聚焦于智能体系统（LLM Agents）、大模型后训练与偏好对齐（Post-Training & RLHF/GRPO/DPO）、多模态推理蒸馏与扩散生成加速，以及底层 AI 推理与训练系统（AI Infrastructure）。',
-    '在学术研究方面，我曾在西湖大学自然语言处理实验室（张岳教授课题组）担任访问学生，负责科研自主智能体平台 DeepScientist（服务 7,000+ 用户）的核心研发，并合作完成可审计同行评审系统 DeepReviewer 2.0（ICLR 盲评基准 Elo 2057，对人类评审委员会胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 System Demonstrations，FigureBench 胜率 83.0%）。此前我在北京大学 IFlab 开展视频扩散模型（DiT）推理加速研究（EditCache），通过可重入 Latent 与 Block Hidden-State 跨步缓存复用及局部区域重算，在单卡 H100 上实现 2.46× 模型计算加速与 1.49× 严格同步端到端加速；并在电子表格代码智能体（SheetCraft，EACL 2027 Findings）与多视角推理蒸馏（LLM-MRD，DASFAA 2026 Oral）上发表研究成果。',
-    '在工业界与开源系统实践方面，我目前在美团海外酒旅业务研发平台担任 Agent 算法工程实习生，负责多约束 DAG 任务规划与局部重规划、两阶段工具路由（接口调用合法率 96%+）、上下文状态剪枝（Token 开销降低约 40%），以及基于持久化沙箱轨迹的 Rubrics 评测与 SFT/DPO 偏好对齐训练。同时，我是开源终端编程智能体 MiniCode（1k+ GitHub Stars）的核心开发者，并向结构化解码引擎 mlc-ai/xgrammar（PR #1011）等开源基础设施贡献底层并发修复。',
-  ],
-  interests: [
-    {
-      title: '智能体系统与长程规划',
-      english: 'Agentic Systems & Planning',
-      description: '多约束 DAG 任务分解与局部子图重规划、两阶段工具路由与结构化约束解码、超 100K 长上下文记忆压缩，以及可追溯、可审计的多智能体协同与沙箱闭环。',
-    },
-    {
-      title: '大模型后训练、对齐与蒸馏',
-      english: 'Post-Training, Alignment & Distillation',
-      description: '可验证规则奖励强化学习（GRPO / RLVR）、生成式奖励模型（GRM / CycleReviewer）、轨迹级 SFT → DPO 偏好对齐与对齐税评测，以及跨模态多视角推理蒸馏（Reasoning Distillation）。',
-    },
-    {
-      title: 'AI 推理系统与扩散加速',
-      english: 'AI Infrastructure & Diffusion Acceleration',
-      description: 'SGLang / vLLM 高并发推理调优（Prefix Caching / PagedAttention / Chunked Prefill）、FSDP2 分布式训练、CUDA / Triton 融合算子，以及视频 Diffusion Transformer（DiT）时空缓存复用。',
-    },
+    '我是古恩豪',
   ],
   news: [
     {
@@ -282,30 +272,35 @@ export const academicProfile = {
       description: '负责科研自主智能体平台 DeepScientist（7,000+ 用户）核心研发，搭建超 100K Token 长上下文多轮规划、并发 Tool-use、Docker SDK 容器沙箱与 MCP 工具链（memory / artifact / bash_exec）；参与可审计同行评审系统 DeepReviewer 2.0（arXiv:2604.09590，ICLR 盲评基准 Elo 2057 / 胜率 71.6%）与可编辑科研插图系统 AutoFigure-Edit（ACL 2026 Demo，FigureBench 胜率 83.0%）研究。',
       logo: '/logos/westlake.png',
     },
-    {
-      institution: '北京大学',
-      english: 'Peking University · IFlab',
-      role: '科研实习生 · 视频扩散模型（DiT）推理加速',
-      period: '2025.09 — 2025.12',
-      description: '参与视频扩散模型局部编辑加速项目 EditCache（共同第一作者，面向 Wan2.1-VACE 多模态 Diffusion Transformer），设计可重入 Latent 与 Block Hidden-State 跨步缓存复用、局部区域重算与自适应推理起点（Adaptive Late Start）；在单卡 H100（33 帧 480×480）上实现模型计算延迟 978.23 → 398.07 ms（2.46× 加速）、严格同步端到端延迟 979.0 → 658.5 ms（1.49× 加速），并完成缓存传输开销与组件消融实验。',
-      logo: '/logos/pku.png',
-    },
   ],
   awards: [
     {
-      title: 'ACM-ICPC 国际大学生程序设计竞赛',
-      detail: '亚洲区域赛（成都站）铜牌、全国邀请赛（武汉站）银牌、新疆维吾尔自治区赛金牌（亚军）',
-      year: '2024 – 2025',
+      title: 'ACM-ICPC',
+      icon: 'icpc',
+      badges: [
+        { label: '省赛金牌', tier: 'gold' },
+        { label: '邀请赛银牌', tier: 'silver' },
+        { label: '区域赛铜牌', tier: 'bronze' },
+      ],
+      year: '2024–25',
     },
     {
-      title: 'CCPC 中国大学生程序设计竞赛 & 百度之星程序设计大赛',
-      detail: 'CCPC 全国邀请赛银牌、百度之星程序设计大赛省赛金牌（冠军）',
-      year: '2024 – 2025',
+      title: 'CCPC · 百度之星',
+      icon: 'star',
+      badges: [
+        { label: '百度之星金牌', tier: 'gold' },
+        { label: 'CCPC 银牌', tier: 'silver' },
+      ],
+      year: '2024–25',
     },
     {
-      title: '机器人与高校计算机综合赛事',
-      detail: '睿抗机器人开发者大赛（RAICOM）全国总决赛编程赛道国家一等奖、团体程序设计天梯赛全国一等奖、中南大学机器人校赛二等奖',
-      year: '2024 – 2025',
+      title: 'RAICOM · 天梯赛',
+      icon: 'crest',
+      badges: [
+        { label: 'RAICOM 国一', tier: 'first' },
+        { label: '天梯赛 国一', tier: 'first' },
+      ],
+      year: '2024–25',
     },
   ] as AcademicAward[],
 }
